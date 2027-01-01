@@ -1,7 +1,7 @@
 "use client"
 
 import { useUser } from '@/lib/hooks/useUser'
-import { supabase } from '@/lib/supabase'
+import { useSupabase } from '@/lib/hooks/useSupabase'
 import { toDateKey } from '@/lib/appointments'
 import type { VitalReading } from '@/lib/quickLog'
 
@@ -13,6 +13,7 @@ import type { VitalReading } from '@/lib/quickLog'
  */
 export function useQuickLog() {
   const { user } = useUser()
+  const supabase = useSupabase()
 
   const saveVitals = async (readings: VitalReading[]) => {
     if (!user) throw new Error('User not loaded')
